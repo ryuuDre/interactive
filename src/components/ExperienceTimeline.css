@@ -1,0 +1,93 @@
+.experience-section {
+  width: 100%;
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+.experience-heading {
+  margin: 0 0 2rem;
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  font-weight: 700;
+  text-align: center;
+}
+
+.timeline-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Req 5.2: entrance animation, capped at 400ms total, driven by the
+   `timeline-entry--visible` class toggled once the entry first intersects
+   the viewport. */
+.timeline-entry {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 400ms ease-out, transform 400ms ease-out;
+  border: 1px solid var(--color-border, currentColor);
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.timeline-entry--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Req 13.1: reduced motion disables the entrance transition entirely; the
+   entry is rendered fully visible with no animated transition. */
+.timeline-entry--no-motion {
+  transition: none;
+}
+
+.timeline-entry-header {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 1.25rem 1.5rem;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+}
+
+.timeline-entry-header:focus-visible {
+  outline: 3px solid var(--color-focus, currentColor);
+  outline-offset: 2px;
+}
+
+.timeline-entry-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.timeline-entry-org {
+  margin: 0.25rem 0 0;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.timeline-entry-dates {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+.timeline-entry-detail {
+  padding: 0 1.5rem 1.25rem;
+}
+
+.timeline-entry-description {
+  margin: 0 0 0.75rem;
+}
+
+.timeline-entry-details-list {
+  margin: 0;
+  padding-left: 1.25rem;
+}

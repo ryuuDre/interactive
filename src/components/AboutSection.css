@@ -1,0 +1,32 @@
+/*
+ * AboutSection styles — layout is intentionally minimal (this Section has
+ * no dedicated design beyond default flow); this file exists to satisfy
+ * Req 11.5/11.6 for the Section's interactive links and error message.
+ */
+
+/* Req 11.1: without an explicit color the browser's default link blue
+ * (~#0000ee) is used, which fails WCAG AA contrast against the dark
+ * theme's --color-bg (#121212). `color: inherit` picks up the themed
+ * --color-text value instead, which the design tokens in index.css
+ * guarantee meets >= 4.5:1 in both themes. The underline (already the
+ * browser default for anchors) remains as the non-color link cue. */
+.about-links a {
+  color: inherit;
+}
+
+/* Req 11.6: visible focus indicator (>= 3:1 contrast via --color-focus,
+ * a shape/border cue rather than a color-only change) on every link in
+ * the Section. */
+.about-links a:focus-visible {
+  outline: 3px solid var(--color-focus, currentColor);
+  outline-offset: 2px;
+}
+
+/* Req 11.5: the résumé-download failure message is not conveyed by color
+ * alone — a leading "⚠" glyph (in the JSX) plus this left border accent
+ * are additional non-color cues alongside the error color. */
+.about-resume-error {
+  padding-left: 0.5rem;
+  border-left: 3px solid var(--color-error, #d33);
+  color: var(--color-error, #d33);
+}

@@ -1,0 +1,165 @@
+.skills-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.skills-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.skills-overlay {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 3rem 1.5rem;
+  pointer-events: none;
+}
+
+.skills-heading {
+  margin: 0;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  pointer-events: auto;
+}
+
+.skills-groups {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 1000px;
+  pointer-events: auto;
+}
+
+.skills-category {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: rgba(127, 127, 127, 0.08);
+  /* Req 3.5: visual return-to-default transition, capped ~1000ms and zeroed
+     under reduced motion via the inline `transitionDuration` set by the
+     component (Req 13.1). */
+  transition-property: opacity, transform;
+  transition-timing-function: ease;
+}
+
+.skills-category--focused {
+  transform: scale(1.05);
+}
+
+.skills-category--dimmed {
+  opacity: 0.35;
+  transform: scale(0.95);
+}
+
+.skills-category-header {
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* Req 11.5: the focused category is already isolated visually via scale/
+ * opacity; `aria-pressed` on the header (set in SkillsSection.tsx) is the
+ * non-color state cue for assistive tech. */
+
+/* Req 11.6: visible focus indicator (>= 3:1 contrast) on every focusable
+ * element in this section. */
+.skills-category-header:focus-visible,
+.skills-node:focus-visible {
+  outline: 3px solid var(--color-focus, currentColor);
+  outline-offset: 2px;
+}
+
+.skills-category-nodes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.skills-node-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.skills-node {
+  font-size: 0.9rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.skills-tooltip {
+  position: absolute;
+  bottom: calc(100% + 0.4rem);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.375rem;
+  background: var(--color-tooltip-bg, #111);
+  color: var(--color-tooltip-text, #fff);
+  font-size: 0.8rem;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  /* No delay: visibility is toggled immediately via React state on
+     hover/focus, satisfying the <100ms requirement (Req 3.2). */
+}
+
+.skills-tooltip--visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Req 9.1 / 9.3: CSS-only decorative alternative rendered in place of the
+   R3F <Canvas> when `renderMode === 'fallback'`. Purely decorative — the
+   HTML overlay above carries all real content and interaction in both
+   render modes. */
+.skills-fallback-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    #0ea5e9,
+    #22c55e,
+    #0ea5e9
+  );
+  background-size: 200% 200%;
+  animation: skills-fallback-gradient 14s ease infinite;
+}
+
+.skills-fallback-bg--no-motion {
+  animation: none;
+}
+
+@keyframes skills-fallback-gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}

@@ -1,0 +1,108 @@
+.contact-section {
+  width: 100%;
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+.contact-heading {
+  margin: 0 0 2rem;
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  font-weight: 700;
+  text-align: center;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.contact-field label {
+  font-weight: 500;
+}
+
+.contact-field input,
+.contact-field textarea {
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--color-border, currentColor);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.contact-field textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.contact-field input:focus-visible,
+.contact-field textarea:focus-visible {
+  outline: 3px solid var(--color-focus, currentColor);
+  outline-offset: 2px;
+}
+
+/* Req 11.5: validation errors are not conveyed by color alone — the
+ * leading "⚠" glyph (rendered in the JSX) plus this left border accent
+ * are additional non-color cues alongside the error color. */
+.contact-field-error {
+  margin: 0;
+  padding-left: 0.5rem;
+  border-left: 3px solid var(--color-error, #d33);
+  color: var(--color-error, #d33);
+  font-size: 0.85rem;
+}
+
+/* Req 7.7: off-screen honeypot — kept in the DOM (not display:none /
+   visibility:hidden) so a bot filling every visible-looking input still
+   populates it, but moved off the visible canvas for sighted users. */
+.contact-honeypot {
+  position: absolute;
+  left: -9999px;
+  top: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.contact-submit-error {
+  margin: 0;
+  padding-left: 0.5rem;
+  border-left: 3px solid var(--color-error, #d33);
+  color: var(--color-error, #d33);
+}
+
+.contact-cooldown-message,
+.contact-confirmation {
+  margin: 0;
+  opacity: 0.85;
+}
+
+.contact-submit-button {
+  align-self: flex-start;
+  padding: 0.75rem 1.75rem;
+  border: none;
+  border-radius: 0.5rem;
+  background: var(--color-accent, #3366ff);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.contact-submit-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.contact-submit-button:focus-visible {
+  outline: 3px solid var(--color-focus, currentColor);
+  outline-offset: 2px;
+}

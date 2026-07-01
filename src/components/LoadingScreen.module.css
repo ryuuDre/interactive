@@ -1,0 +1,68 @@
+/**
+ * LoadingScreen styles.
+ *
+ * The spinner animation is a plain CSS `@keyframes` loop. This is a
+ * deliberate, simpler alternative to a JS `setInterval`/`requestAnimationFrame`
+ * progress counter: a running CSS animation is continuously interpolated by
+ * the browser's compositor (typically driven by the display's refresh rate,
+ * ~60Hz), which comfortably and definitionally satisfies the "visually
+ * changes state at no fewer than 10 updates per second" requirement (Req
+ * 1.5) without any main-thread timer work.
+ */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: var(--color-bg, #0b0b0f);
+  color: var(--color-text, #f5f5f7);
+  /* Primary interaction-blocking mechanism (Req 1.5): a full-viewport,
+   * high-z-index overlay with pointer-events enabled intercepts every
+   * pointer event before it can reach the content underneath, and being
+   * the first focusable/announced content in DOM order plus `aria-busy`
+   * keeps assistive tech anchored here while loading. We intentionally do
+   * NOT toggle `aria-hidden`/`inert` on the app root from this component,
+   * since that would require reaching outside this component's own DOM
+   * subtree (a ref to the app root) which conflicts with keeping this
+   * component self-contained and easily testable in isolation. */
+  pointer-events: auto;
+  transition: opacity 300ms ease-out;
+  opacity: 1;
+}
+
+.overlay[data-phase='fading'] {
+  opacity: 0;
+  /* Once loading has finished, the fade is purely cosmetic (Req 1.6 only
+   * requires the content underneath to become visible under the fading
+   * overlay) — interaction should no longer be blocked during the fade. */
+  pointer-events: none;
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 4px solid rgba(255, 255, 255, 0.25);
+  border-top-color: currentColor;
+  animation: loading-screen-spin 0.8s linear infinite;
+}
+
+.label {
+  margin: 0;
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+}
+
+@keyframes loading-screen-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
